@@ -1,0 +1,54 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Pallanguzhi"
+config/description="Traditional Tamil Board Game (பல்லாங்குழி) designed for Android, iOS, and Desktop."
+run/main_scene="res://scenes/splash.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://assets/textures/app_icon.jpg"
+boot_splash/show_image=true
+boot_splash/image="res://assets/textures/splash_bg.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=true
+boot_splash/bg_color=Color(0.11, 0.05, 0.02, 1)
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
+I18n="*res://scripts/i18n.gd"
+AudioMgr="*res://scripts/audio_manager.gd"
+NetMgr="*res://scripts/network_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/mode=0
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[gui]
+
+theme/custom_font="res://assets/fonts/Nirmala.ttc"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.14, 0.08, 0.05, 1)

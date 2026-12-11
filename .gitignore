@@ -1,0 +1,22 @@
+# Godot 4+ specific ignores
+.godot/
+*.translation
+
+# Mono / C#
+.mono/
+data_*/
+
+# Local build outputs
+builds/
+*.apk
+*.aab
+*.ipa
+*.xcodeproj/
+*.xcworkspace/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+0.26.0

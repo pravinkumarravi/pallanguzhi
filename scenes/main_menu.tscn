@@ -1,0 +1,421 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/menu_bg.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/logo_pallanguzhi.png" id="3"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.03, 0.01, 0.14)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 36
+
+[node name="RootVBox" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="SafeMargin/RootVBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 12
+
+[node name="BtnSound" type="Button" parent="SafeMargin/RootVBox/TopBar"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+text = "🔊"
+
+[node name="BtnLang" type="Button" parent="SafeMargin/RootVBox/TopBar"]
+custom_minimum_size = Vector2(130, 50)
+layout_mode = 2
+text = "EN / தமிழ்"
+
+[node name="CenterBox" type="CenterContainer" parent="SafeMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="LogoRect" type="TextureRect" parent="SafeMargin/RootVBox/CenterBox/VBox"]
+custom_minimum_size = Vector2(560, 204)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="SafeMargin/RootVBox/CenterBox/VBox"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="ButtonsBox" type="VBoxContainer" parent="SafeMargin/RootVBox/CenterBox/VBox"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+
+[node name="BtnPlayAI" type="Button" parent="SafeMargin/RootVBox/CenterBox/VBox/ButtonsBox"]
+custom_minimum_size = Vector2(440, 88)
+layout_mode = 2
+text = "PLAY VS AI"
+
+[node name="BtnPlay2P" type="Button" parent="SafeMargin/RootVBox/CenterBox/VBox/ButtonsBox"]
+custom_minimum_size = Vector2(400, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "2 PLAYERS (PASS & PLAY)"
+
+[node name="BtnRules" type="Button" parent="SafeMargin/RootVBox/CenterBox/VBox/ButtonsBox"]
+custom_minimum_size = Vector2(400, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "HOW TO PLAY"
+
+[node name="BtnSettings" type="Button" parent="SafeMargin/RootVBox/CenterBox/VBox/ButtonsBox"]
+custom_minimum_size = Vector2(400, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SETTINGS"
+
+[node name="StatsCenter" type="CenterContainer" parent="SafeMargin/RootVBox"]
+layout_mode = 2
+
+[node name="StatsPanel" type="PanelContainer" parent="SafeMargin/RootVBox/StatsCenter"]
+layout_mode = 2
+
+[node name="StatsLabel" type="Label" parent="SafeMargin/RootVBox/StatsCenter/StatsPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.76, 1)
+theme_override_font_sizes/font_size = 15
+text = "Games: 0   •   Wins: 0"
+horizontal_alignment = 1
+
+[node name="RulesModal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Center" type="CenterContainer" parent="RulesModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="RulesModal/Center"]
+custom_minimum_size = Vector2(720, 480)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="RulesModal/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="RulesModal/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.80, 0.40, 1)
+theme_override_font_sizes/font_size = 28
+text = "HOW TO PLAY PALLANGUZHI"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="RulesModal/Center/Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Body" type="Label" parent="RulesModal/Center/Panel/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.90, 0.80, 1)
+theme_override_font_sizes/font_size = 18
+text = "Rules..."
+autowrap_mode = 3
+
+[node name="BtnClose" type="Button" parent="RulesModal/Center/Panel/VBox"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CLOSE"
+
+[node name="SettingsModal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Center" type="CenterContainer" parent="SettingsModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="SettingsModal/Center"]
+custom_minimum_size = Vector2(650, 520)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="SettingsModal/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="SettingsModal/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.80, 0.40, 1)
+theme_override_font_sizes/font_size = 28
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="RowDiff" type="HBoxContainer" parent="SettingsModal/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsModal/Center/Panel/VBox/RowDiff"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.90, 0.80, 1)
+theme_override_font_sizes/font_size = 19
+text = "AI Difficulty"
+
+[node name="BtnVal" type="Button" parent="SettingsModal/Center/Panel/VBox/RowDiff"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+text = "Medium"
+
+[node name="RowFormat" type="HBoxContainer" parent="SettingsModal/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsModal/Center/Panel/VBox/RowFormat"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.90, 0.80, 1)
+theme_override_font_sizes/font_size = 19
+text = "Match Format"
+
+[node name="BtnVal" type="Button" parent="SettingsModal/Center/Panel/VBox/RowFormat"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+text = "Multi-Round (Kattai)"
+
+[node name="RowSeeds" type="HBoxContainer" parent="SettingsModal/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsModal/Center/Panel/VBox/RowSeeds"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.90, 0.80, 1)
+theme_override_font_sizes/font_size = 19
+text = "Seeds / Pit"
+
+[node name="BtnVal" type="Button" parent="SettingsModal/Center/Panel/VBox/RowSeeds"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+text = "5 Seeds"
+
+[node name="RowPasu" type="HBoxContainer" parent="SettingsModal/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsModal/Center/Panel/VBox/RowPasu"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.90, 0.80, 1)
+theme_override_font_sizes/font_size = 19
+text = "Pasu Rule"
+
+[node name="BtnVal" type="Button" parent="SettingsModal/Center/Panel/VBox/RowPasu"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "ON"
+
+[node name="RowSeed" type="HBoxContainer" parent="SettingsModal/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsModal/Center/Panel/VBox/RowSeed"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.90, 0.80, 1)
+theme_override_font_sizes/font_size = 19
+text = "Seed Style"
+
+[node name="BtnVal" type="Button" parent="SettingsModal/Center/Panel/VBox/RowSeed"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "Cowrie & Tamarind"
+
+[node name="RowMusic" type="HBoxContainer" parent="SettingsModal/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsModal/Center/Panel/VBox/RowMusic"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.90, 0.80, 1)
+theme_override_font_sizes/font_size = 19
+text = "Music"
+
+[node name="BtnVal" type="Button" parent="SettingsModal/Center/Panel/VBox/RowMusic"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "ON"
+
+[node name="RowSfx" type="HBoxContainer" parent="SettingsModal/Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsModal/Center/Panel/VBox/RowSfx"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.90, 0.80, 1)
+theme_override_font_sizes/font_size = 19
+text = "Sound Effects"
+
+[node name="BtnVal" type="Button" parent="SettingsModal/Center/Panel/VBox/RowSfx"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "ON"
+
+[node name="BtnClose" type="Button" parent="SettingsModal/Center/Panel/VBox"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CLOSE"
+
+
+[node name="TwoPlayerModal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.76)
+
+[node name="Center" type="CenterContainer" parent="TwoPlayerModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="TwoPlayerModal/Center"]
+custom_minimum_size = Vector2(580, 440)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="TwoPlayerModal/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.80, 0.40, 1)
+theme_override_font_sizes/font_size = 24
+text = "2 PLAYERS (WI-FI / HOTSPOT)"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="TwoPlayerModal/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.90, 0.84, 0.72, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "Connect both phones to the same Wi-Fi or Mobile Hotspot."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnPassPlay" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "PASS & PLAY (SAME DEVICE)"
+
+[node name="BtnHostWifi" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "HOST WI-FI GAME"
+
+[node name="BtnJoinWifi" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "JOIN WI-FI GAME"
+
+[node name="Status" type="Label" parent="TwoPlayerModal/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.96, 0.65, 1)
+theme_override_font_sizes/font_size = 15
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JoinBox" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HostsScroll" type="ScrollContainer" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+
+[node name="HostsList" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox/HostsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="IpRow" type="HBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IpInput" type="LineEdit" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox/IpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "192.168.1.x"
+
+[node name="BtnJoinIp" type="Button" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox/IpRow"]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+text = "JOIN IP"
+
+[node name="BtnCancel" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CANCEL"

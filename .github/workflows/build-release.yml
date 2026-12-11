@@ -1,0 +1,159 @@
+name: Build and Release (Android & iOS)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.7.2-stable"
+  GODOT_TEMPLATES_DIR: "4.7.2.stable"
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android Build-Tools & Platform
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.1"
+
+      - name: Download Godot & Export Templates
+        run: |
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          chmod +x /usr/local/bin/godot
+          rm godot.zip
+
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATES_DIR}"
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz" -O templates.tpz
+          unzip -q templates.tpz -d templates_tmp
+          mv templates_tmp/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATES_DIR}/"
+          rm -rf templates.tpz templates_tmp
+
+      - name: Configure Android Keystore & Godot Editor Settings
+        run: |
+          mkdir -p "$HOME/.android" "$HOME/.config/godot"
+          keytool -genkey -v -keystore "$HOME/.android/debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+          cat <<EOF > "$HOME/.config/godot/editor_settings-4.7.tres"
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME}"
+          export/android/java_sdk_path = "${JAVA_HOME}"
+          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
+      - name: Import & Export Android APK
+        run: |
+          mkdir -p builds/android
+          godot --headless --editor --quit --path . || true
+          godot --headless --path . --export-debug "Android" "builds/android/Pallanguzhi.apk"
+          ls -lh builds/android/Pallanguzhi.apk
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: builds/android/Pallanguzhi.apk
+
+  build-ios:
+    name: Build iOS IPA (Unsigned)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Godot & Export Templates (macOS)
+        run: |
+          curl -sL "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_macos.universal.zip" -o godot.zip
+          unzip -q godot.zip
+          GODOT_BIN="$(pwd)/Godot.app/Contents/MacOS/Godot"
+          chmod +x "$GODOT_BIN"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+          rm godot.zip
+
+          mkdir -p "$HOME/Library/Application Support/Godot/export_templates/${GODOT_TEMPLATES_DIR}"
+          curl -sL "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz" -o templates.tpz
+          unzip -q templates.tpz -d templates_tmp
+          mv templates_tmp/templates/* "$HOME/Library/Application Support/Godot/export_templates/${GODOT_TEMPLATES_DIR}/"
+          rm -rf templates.tpz templates_tmp
+
+      - name: Export iOS Xcode Project
+        run: |
+          mkdir -p builds/ios
+          sed -i '' 's/application\/app_store_team_id=""/application\/app_store_team_id="0000000000"/' export_presets.cfg
+          "$GODOT_BIN" --headless --editor --quit --path . || true
+          "$GODOT_BIN" --headless --path . --export-release "iOS" "builds/ios/Pallanguzhi.xcodeproj"
+          ls -la builds/ios
+
+      - name: Build Unsigned IPA with Xcode
+        run: |
+          cd builds/ios
+          xcodebuild -project Pallanguzhi.xcodeproj \
+            -scheme Pallanguzhi \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath DerivedData \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+          mkdir -p Payload
+          cp -R DerivedData/Build/Products/Release-iphoneos/Pallanguzhi.app Payload/
+          zip -qr Pallanguzhi-unsigned.ipa Payload
+          ls -lh Pallanguzhi-unsigned.ipa
+
+      - name: Upload iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-ipa
+          path: builds/ios/Pallanguzhi-unsigned.ipa
+
+  release:
+    name: Create GitHub Release
+    needs: [ build-android, build-ios ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: release-assets
+
+      - name: Download iOS IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: ios-ipa
+          path: release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-assets/Pallanguzhi.apk
+            release-assets/Pallanguzhi-unsigned.ipa
+          generate_release_notes: true
