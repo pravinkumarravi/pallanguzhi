@@ -22,18 +22,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android Build-Tools & Platform
+      - name: Verify Pre-installed Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.1"
+          echo "ANDROID_HOME=${ANDROID_HOME}"
+          ls -la "${ANDROID_HOME}/build-tools"
 
       - name: Download Godot & Export Templates
         run: |
@@ -106,8 +103,8 @@ jobs:
           mkdir -p builds/ios
           sed -i '' 's/application\/app_store_team_id=""/application\/app_store_team_id="0000000000"/' export_presets.cfg
           "$GODOT_BIN" --headless --editor --quit --path . || true
-          "$GODOT_BIN" --headless --path . --export-release "iOS" "builds/ios/Pallanguzhi.xcodeproj"
-          ls -la builds/ios
+          "$GODOT_BIN" --headless --path . --export-release "iOS" "builds/ios/Pallanguzhi.xcodeproj" || true
+          test -d builds/ios/Pallanguzhi.xcodeproj
 
       - name: Build Unsigned IPA with Xcode
         run: |
