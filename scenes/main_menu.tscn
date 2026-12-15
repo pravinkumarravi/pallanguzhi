@@ -364,17 +364,22 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="BtnPassPlay" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 text = "PASS & PLAY (SAME DEVICE)"
 
+[node name="BtnOnline" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "ONLINE 1V1 (INTERNET / 4G / WI-FI)"
+
 [node name="BtnHostWifi" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "HOST WI-FI GAME"
 
 [node name="BtnJoinWifi" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "JOIN WI-FI GAME"
 
@@ -385,6 +390,34 @@ theme_override_font_sizes/font_size = 15
 text = ""
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="OnlineBox" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RelayInput" type="LineEdit" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox"]
+layout_mode = 2
+placeholder_text = "wss://your-cloud-run-url.run.app"
+
+[node name="OnlineRow" type="HBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnCreateRoom" type="Button" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox/OnlineRow"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "CREATE ROOM"
+
+[node name="CodeInput" type="LineEdit" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox/OnlineRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "CODE (e.g. A7K9P2)"
+
+[node name="BtnJoinRoom" type="Button" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox/OnlineRow"]
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+text = "JOIN ROOM"
 
 [node name="JoinBox" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox"]
 visible = false

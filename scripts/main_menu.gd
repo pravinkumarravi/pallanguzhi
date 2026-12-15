@@ -41,9 +41,15 @@ extends Control
 @onready var wifi_title: Label = $TwoPlayerModal/Center/Panel/VBox/Title
 @onready var wifi_hint: Label = $TwoPlayerModal/Center/Panel/VBox/Hint
 @onready var btn_pass_play: Button = $TwoPlayerModal/Center/Panel/VBox/BtnPassPlay
+@onready var btn_online_1v1: Button = $TwoPlayerModal/Center/Panel/VBox/BtnOnline
 @onready var btn_host_wifi: Button = $TwoPlayerModal/Center/Panel/VBox/BtnHostWifi
 @onready var btn_join_wifi: Button = $TwoPlayerModal/Center/Panel/VBox/BtnJoinWifi
 @onready var wifi_status: Label = $TwoPlayerModal/Center/Panel/VBox/Status
+@onready var online_box: VBoxContainer = $TwoPlayerModal/Center/Panel/VBox/OnlineBox
+@onready var relay_input: LineEdit = $TwoPlayerModal/Center/Panel/VBox/OnlineBox/RelayInput
+@onready var btn_create_room: Button = $TwoPlayerModal/Center/Panel/VBox/OnlineBox/OnlineRow/BtnCreateRoom
+@onready var code_input: LineEdit = $TwoPlayerModal/Center/Panel/VBox/OnlineBox/OnlineRow/CodeInput
+@onready var btn_join_room: Button = $TwoPlayerModal/Center/Panel/VBox/OnlineBox/OnlineRow/BtnJoinRoom
 @onready var join_box: VBoxContainer = $TwoPlayerModal/Center/Panel/VBox/JoinBox
 @onready var hosts_list: VBoxContainer = $TwoPlayerModal/Center/Panel/VBox/JoinBox/HostsScroll/HostsList
 @onready var ip_input: LineEdit = $TwoPlayerModal/Center/Panel/VBox/JoinBox/IpRow/IpInput
@@ -68,9 +74,12 @@ func _ready() -> void:
 	wifi_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style())
 	UITheme.style_button(btn_rules_close, true, 20)
 	UITheme.style_button(btn_settings_close, true, 20)
-	UITheme.style_button(btn_pass_play, true, 19)
-	UITheme.style_button(btn_host_wifi, false, 18)
-	UITheme.style_button(btn_join_wifi, false, 18)
+	UITheme.style_button(btn_pass_play, true, 18)
+	UITheme.style_button(btn_online_1v1, true, 18)
+	UITheme.style_button(btn_create_room, true, 16)
+	UITheme.style_button(btn_join_room, false, 16)
+	UITheme.style_button(btn_host_wifi, false, 17)
+	UITheme.style_button(btn_join_wifi, false, 17)
 	UITheme.style_button(btn_join_ip, true, 16)
 	UITheme.style_button(btn_wifi_cancel, false, 18)
 	for b in [btn_diff, btn_format, btn_seeds, btn_pasu, btn_seed, btn_music, btn_sfx]:
@@ -79,6 +88,9 @@ func _ready() -> void:
 	btn_play_ai.pressed.connect(_on_play_ai)
 	btn_play_2p.pressed.connect(_on_play_2p)
 	btn_pass_play.pressed.connect(_on_pass_and_play)
+	btn_online_1v1.pressed.connect(_on_open_online)
+	btn_create_room.pressed.connect(_on_create_online_room)
+	btn_join_room.pressed.connect(_on_join_online_room)
 	btn_host_wifi.pressed.connect(_on_host_wifi)
 	btn_join_wifi.pressed.connect(_on_join_wifi)
 	btn_join_ip.pressed.connect(_on_join_ip)
@@ -142,6 +154,9 @@ func _refresh_texts(_lang: String = "") -> void:
 	wifi_title.text = I18n.tr_key("wifi_title")
 	wifi_hint.text = I18n.tr_key("wifi_hint")
 	btn_pass_play.text = I18n.tr_key("pass_play_btn")
+	btn_online_1v1.text = I18n.tr_key("online_btn")
+	btn_create_room.text = I18n.tr_key("create_room")
+	btn_join_room.text = I18n.tr_key("join_room")
 	btn_host_wifi.text = I18n.tr_key("host_wifi_btn")
 	btn_join_wifi.text = I18n.tr_key("join_wifi_btn")
 	btn_join_ip.text = I18n.tr_key("join_ip_btn")
@@ -159,7 +174,39 @@ func _on_play_2p() -> void:
 	AudioMgr.play_sfx("click")
 	wifi_status.text = ""
 	join_box.visible = false
+	online_box.visible = false
+	relay_input.text = GameState.relay_url
 	wifi_modal.visible = true
+
+
+func _on_open_online() -> void:
+	AudioMgr.play_sfx("click")
+	join_box.visible = false
+	online_box.visible = true
+	wifi_status.text = ""
+
+
+func _on_create_online_room() -> void:
+	AudioMgr.play_sfx("click")
+	var url := relay_input.text.strip_edges()
+	if url == "":
+		return
+	GameState.relay_url = url
+	GameState.save_settings()
+	GameState.game_mode = GameState.GameMode.ONLINE_2P
+	NetMgr.host_online(url)
+
+
+func _on_join_online_room() -> void:
+	AudioMgr.play_sfx("click")
+	var url := relay_input.text.strip_edges()
+	var code := code_input.text.strip_edges()
+	if url == "" or code == "":
+		return
+	GameState.relay_url = url
+	GameState.save_settings()
+	GameState.game_mode = GameState.GameMode.ONLINE_2P
+	NetMgr.join_online(url, code)
 
 
 func _on_pass_and_play() -> void:
@@ -172,12 +219,14 @@ func _on_pass_and_play() -> void:
 func _on_host_wifi() -> void:
 	AudioMgr.play_sfx("click")
 	join_box.visible = false
+	online_box.visible = false
 	GameState.game_mode = GameState.GameMode.WIFI_2P
 	NetMgr.host_game()
 
 
 func _on_join_wifi() -> void:
 	AudioMgr.play_sfx("click")
+	online_box.visible = false
 	join_box.visible = true
 	wifi_status.text = I18n.tr_key("searching_hosts")
 	for c in hosts_list.get_children():
@@ -213,14 +262,15 @@ func _on_hosts_updated(hosts: Array[Dictionary]) -> void:
 
 
 func _on_net_status(status_key: String, extra: String) -> void:
-	if status_key == "waiting_opponent" or status_key == "connecting":
+	if status_key == "waiting_opponent" or status_key == "connecting" or status_key == "room_created":
 		wifi_status.text = I18n.tr_key(status_key) % extra
 	else:
 		wifi_status.text = I18n.tr_key(status_key)
 
 
 func _on_net_match_started() -> void:
-	GameState.game_mode = GameState.GameMode.WIFI_2P
+	if GameState.game_mode != GameState.GameMode.ONLINE_2P:
+		GameState.game_mode = GameState.GameMode.WIFI_2P
 	get_tree().change_scene_to_file("res://scenes/gameplay.tscn")
 
 

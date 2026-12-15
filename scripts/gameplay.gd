@@ -132,8 +132,12 @@ func _build_pits() -> void:
 		pit_widgets[i] = pw
 
 
+func _is_remote_2p() -> bool:
+	return GameState.game_mode == GameState.GameMode.WIFI_2P or GameState.game_mode == GameState.GameMode.ONLINE_2P
+
+
 func _get_view_player() -> int:
-	if GameState.game_mode == GameState.GameMode.WIFI_2P:
+	if _is_remote_2p():
 		return NetMgr.local_player_id
 	return 1
 
@@ -185,7 +189,7 @@ func _sync_board_visuals(board: Array[int], scores: Array[int], active_pit: int)
 	var can_tap := (not is_animating) and (not engine.game_over)
 	if GameState.game_mode == GameState.GameMode.VS_AI:
 		can_tap = can_tap and (engine.current_player == 1)
-	elif GameState.game_mode == GameState.GameMode.WIFI_2P:
+	elif _is_remote_2p():
 		can_tap = can_tap and (engine.current_player == NetMgr.local_player_id) and NetMgr.is_networked
 
 	for i in range(PallanguzhiEngine.NUM_PITS):
@@ -211,13 +215,13 @@ func _sync_board_visuals(board: Array[int], scores: Array[int], active_pit: int)
 	p1_frame.add_theme_stylebox_override("panel", _make_avatar_frame(p1_glow))
 	p2_frame.add_theme_stylebox_override("panel", _make_avatar_frame(p2_glow))
 
-	var is_wifi := (GameState.game_mode == GameState.GameMode.WIFI_2P)
-	btn_hint.disabled = is_wifi or is_animating or engine.game_over or (engine.current_player == 2 and GameState.game_mode == GameState.GameMode.VS_AI)
+	var is_remote := _is_remote_2p()
+	btn_hint.disabled = is_remote or is_animating or engine.game_over or (engine.current_player == 2 and GameState.game_mode == GameState.GameMode.VS_AI)
 
 
 func _refresh_texts(_lang: String = "") -> void:
 	var view_p := _get_view_player()
-	if GameState.game_mode == GameState.GameMode.WIFI_2P:
+	if _is_remote_2p():
 		p1_name_lbl.text = I18n.tr_key("you_label")
 		p2_name_lbl.text = I18n.tr_key("opp_label")
 	elif GameState.game_mode == GameState.GameMode.PASS_AND_PLAY:
@@ -248,7 +252,7 @@ func _on_pit_tapped(pit_idx: int) -> void:
 	if is_animating or engine.game_over:
 		return
 	hinted_pit = -1
-	if GameState.game_mode == GameState.GameMode.WIFI_2P:
+	if _is_remote_2p():
 		if not NetMgr.is_networked or engine.current_player != NetMgr.local_player_id:
 			return
 		NetMgr.send_move(pit_idx)
@@ -379,7 +383,7 @@ func _show_game_over() -> void:
 		gameover_title.text = I18n.tr_key("match_over")
 		if engine.winner == 0:
 			gameover_winner.text = I18n.tr_key("draw")
-		elif GameState.game_mode == GameState.GameMode.WIFI_2P:
+		elif _is_remote_2p():
 			gameover_winner.text = (I18n.tr_key("you_label") + " Win!") if engine.winner == view_p else (I18n.tr_key("opp_label") + " Wins!")
 		elif engine.winner == 1:
 			gameover_winner.text = I18n.tr_key("p1_wins")
@@ -391,7 +395,7 @@ func _show_game_over() -> void:
 		gameover_title.text = I18n.tr_key("round_over") % engine.round_num
 		if bot_sc == top_sc:
 			gameover_winner.text = I18n.tr_key("round_tied")
-		elif GameState.game_mode == GameState.GameMode.WIFI_2P:
+		elif _is_remote_2p():
 			gameover_winner.text = (I18n.tr_key("you_label") + " Lead!") if bot_sc > top_sc else (I18n.tr_key("opp_label") + " Leads!")
 		elif engine.scores[0] > engine.scores[1]:
 			gameover_winner.text = I18n.tr_key("p1_wins")
@@ -408,7 +412,7 @@ func _show_game_over() -> void:
 
 func _on_overlay_action() -> void:
 	AudioMgr.play_sfx("click")
-	if GameState.game_mode == GameState.GameMode.WIFI_2P and NetMgr.is_networked:
+	if _is_remote_2p() and NetMgr.is_networked:
 		if engine.match_over:
 			NetMgr.send_restart()
 		else:
@@ -463,7 +467,7 @@ func _on_close_pause() -> void:
 
 func _on_restart() -> void:
 	AudioMgr.play_sfx("click")
-	if GameState.game_mode == GameState.GameMode.WIFI_2P and NetMgr.is_networked:
+	if _is_remote_2p() and NetMgr.is_networked:
 		NetMgr.send_restart()
 	else:
 		_start_new_game()

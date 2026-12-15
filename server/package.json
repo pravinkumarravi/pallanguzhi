@@ -1,0 +1,12 @@
+{
+  "name": "pallanguzhi-relay",
+  "version": "1.0.0",
+  "description": "Lightweight WebSocket room-code relay for Pallanguzhi 1v1 online play on Google Cloud Run.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

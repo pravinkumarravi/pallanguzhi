@@ -1,6 +1,6 @@
 extends Node
 
-enum GameMode { VS_AI, PASS_AND_PLAY, WIFI_2P }
+enum GameMode { VS_AI, PASS_AND_PLAY, WIFI_2P, ONLINE_2P }
 enum Difficulty { EASY, MEDIUM, HARD }
 
 var game_mode: GameMode = GameMode.VS_AI
@@ -10,6 +10,7 @@ var seed_style: String = "cowrie" # "cowrie" or "tamarind"
 var match_format: String = "multi" # "multi" (Kattai) or "single"
 var seeds_per_pit: int = 5 # 5 or 6
 var speed_multiplier: float = 1.0 # 1.0 or 2.0
+var relay_url: String = "wss://pallanguzhi-relay.run.app"
 
 # Persistent stats
 var stats := {
@@ -34,6 +35,7 @@ func save_settings() -> void:
 	cfg.set_value("settings", "match_format", match_format)
 	cfg.set_value("settings", "seeds_per_pit", seeds_per_pit)
 	cfg.set_value("settings", "speed_multiplier", speed_multiplier)
+	cfg.set_value("settings", "relay_url", relay_url)
 	cfg.set_value("settings", "language", I18n.current_lang)
 	cfg.set_value("audio", "music_enabled", AudioMgr.music_enabled)
 	cfg.set_value("audio", "sfx_enabled", AudioMgr.sfx_enabled)
@@ -62,6 +64,7 @@ func load_settings() -> void:
 	speed_multiplier = float(cfg.get_value("settings", "speed_multiplier", 1.0))
 	if speed_multiplier != 1.0 and speed_multiplier != 2.0:
 		speed_multiplier = 1.0
+	relay_url = str(cfg.get_value("settings", "relay_url", relay_url))
 	I18n.set_language(str(cfg.get_value("settings", "language", "en")), false)
 	AudioMgr.set_music_enabled(bool(cfg.get_value("audio", "music_enabled", true)), false)
 	AudioMgr.set_sfx_enabled(bool(cfg.get_value("audio", "sfx_enabled", true)), false)
