@@ -179,8 +179,20 @@ jobs:
             echo "badge_bg=#991b1b" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Check Mail Secrets
+        id: mail_cfg
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASS: ${{ secrets.MAIL_PASSWORD }}
+        run: |
+          if [ -n "$MAIL_USER" ] && [ -n "$MAIL_PASS" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Send Neat HTML Email
-        if: ${{ secrets.MAIL_USERNAME != '' && secrets.MAIL_PASSWORD != '' }}
+        if: steps.mail_cfg.outputs.enabled == 'true'
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
