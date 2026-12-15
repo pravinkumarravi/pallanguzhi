@@ -1,0 +1,83 @@
+{
+  "name": "Pallanguzhi Source",
+  "subtitle": "Traditional Tamil Board Game (பல்லாங்குழி)",
+  "description": "Official AltStore source for Pallanguzhi — the traditional South Indian Tamil Mancala game with Play vs AI, Pass & Play, and Online 1v1 Matchmaking.",
+  "iconURL": "https://raw.githubusercontent.com/pravinkumarravi/pallanguzhi/main/assets/altstore/source_icon.png",
+  "headerURL": "https://raw.githubusercontent.com/pravinkumarravi/pallanguzhi/main/assets/altstore/source_header.png",
+  "website": "https://github.com/pravinkumarravi/pallanguzhi",
+  "tintColor": "#D4A647",
+  "featuredApps": [
+    "com.pallanguzhi.game"
+  ],
+  "apps": [
+    {
+      "name": "Pallanguzhi",
+      "bundleIdentifier": "com.pallanguzhi.game",
+      "developerName": "Pravinkumar Ravi",
+      "subtitle": "Traditional Tamil Mancala (பல்லாங்குழி)",
+      "localizedDescription": "Play authentic Tamil Pallanguzhi (பல்லாங்குழி) with carved rosewood visuals, cowrie shells & tamarind seeds, clockwise sowing, Kattai multi-round progression, smart AI (Kaveri), Pass & Play, and Online 1v1 Matchmaking in English & தமிழ்.",
+      "iconURL": "https://raw.githubusercontent.com/pravinkumarravi/pallanguzhi/main/assets/altstore/app_icon.png",
+      "tintColor": "#D4A647",
+      "category": "games",
+      "screenshots": {
+        "iphone": [
+          {
+            "imageURL": "https://raw.githubusercontent.com/pravinkumarravi/pallanguzhi/main/assets/altstore/screenshot_menu.png",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "imageURL": "https://raw.githubusercontent.com/pravinkumarravi/pallanguzhi/main/assets/altstore/screenshot_gameplay.png",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "imageURL": "https://raw.githubusercontent.com/pravinkumarravi/pallanguzhi/main/assets/altstore/screenshot_matchmaking.png",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "ipad": [
+          {
+            "imageURL": "https://raw.githubusercontent.com/pravinkumarravi/pallanguzhi/main/assets/altstore/screenshot_menu.png",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "imageURL": "https://raw.githubusercontent.com/pravinkumarravi/pallanguzhi/main/assets/altstore/screenshot_gameplay.png",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "imageURL": "https://raw.githubusercontent.com/pravinkumarravi/pallanguzhi/main/assets/altstore/screenshot_matchmaking.png",
+            "width": 1280,
+            "height": 720
+          }
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.2.1",
+          "date": "2026-12-15T12:12:00+05:30",
+          "size": 46418404,
+          "downloadURL": "https://github.com/pravinkumarravi/pallanguzhi/releases/download/v1.2.1/Pallanguzhi-unsigned.ipa",
+          "localizedDescription": "Clockwise Tamil Pallanguzhi rules, automatic Online 1v1 Quick-Match via Cloud Run, alternating starting turns across Kattai rounds, and disconnect stability fix.",
+          "minOSVersion": "13.0"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-15T11:15:00+05:30",
+          "size": 46418400,
+          "downloadURL": "https://github.com/pravinkumarravi/pallanguzhi/releases/download/v1.2.0/Pallanguzhi-unsigned.ipa",
+          "localizedDescription": "Connected live Google Cloud Run WebSocket relay for automatic Online 1v1 Matchmaking.",
+          "minOSVersion": "13.0"
+        }
+      ],
+      "appPermissions": {
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Used to discover and connect to nearby players on your local Wi-Fi network."
+        }
+      }
+    }
+  ]
+}
