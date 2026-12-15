@@ -9,8 +9,6 @@ extends Control
 @onready var p2_score_lbl: Label = $SafeMargin/RootVBox/TopHUD/P2Row/P2Card/VBox/Score
 @onready var round_badge_panel: PanelContainer = $SafeMargin/RootVBox/TopHUD/CenterPills/RoundBadge
 @onready var round_badge_lbl: Label = $SafeMargin/RootVBox/TopHUD/CenterPills/RoundBadge/Label
-@onready var hand_badge_panel: PanelContainer = $SafeMargin/RootVBox/TopHUD/CenterPills/HandBadge
-@onready var hand_badge_lbl: Label = $SafeMargin/RootVBox/TopHUD/CenterPills/HandBadge/Label
 @onready var btn_speed: Button = $SafeMargin/RootVBox/TopHUD/TopButtons/BtnSpeed
 @onready var btn_sound: Button = $SafeMargin/RootVBox/TopHUD/TopButtons/BtnSound
 @onready var btn_lang: Button = $SafeMargin/RootVBox/TopHUD/TopButtons/BtnLang
@@ -31,7 +29,6 @@ extends Control
 @onready var p1_score_lbl: Label = $SafeMargin/RootVBox/BottomHUD/P1Row/P1Card/VBox/Score
 @onready var status_banner: PanelContainer = $SafeMargin/RootVBox/BottomHUD/StatusBanner
 @onready var status_lbl: Label = $SafeMargin/RootVBox/BottomHUD/StatusBanner/StatusLabel
-@onready var btn_undo: Button = $SafeMargin/RootVBox/BottomHUD/BottomButtons/BtnUndo
 @onready var btn_hint: Button = $SafeMargin/RootVBox/BottomHUD/BottomButtons/BtnHint
 
 # Modals
@@ -67,7 +64,6 @@ var pit_centers: Array[Vector2] = []
 var is_animating: bool = false
 var hinted_pit: int = -1
 var _custom_status: String = ""
-var _hand_count: int = 0
 
 
 func _ready() -> void:
@@ -75,12 +71,11 @@ func _ready() -> void:
 
 	status_banner.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style(UITheme.COL_BRASS, 12))
 	round_badge_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style(UITheme.COL_BRASS_DARK, 16))
-	hand_badge_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style(Color(0.28, 0.78, 0.48, 0.9), 16))
 	pause_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style())
 	rules_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style())
 	gameover_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style())
 
-	for b in [btn_sound, btn_rules, btn_pause, btn_undo, btn_hint]:
+	for b in [btn_sound, btn_rules, btn_pause, btn_hint]:
 		UITheme.style_circle_button(b, 20)
 	btn_sound.expand_icon = true
 	btn_sound.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -104,7 +99,6 @@ func _ready() -> void:
 	btn_pause_menu.pressed.connect(_on_go_menu)
 	btn_play_again.pressed.connect(_on_overlay_action)
 	btn_gameover_menu.pressed.connect(_on_go_menu)
-	btn_undo.pressed.connect(_on_undo)
 	btn_hint.pressed.connect(_on_hint)
 
 	I18n.language_changed.connect(_refresh_texts)
@@ -186,7 +180,6 @@ func _start_new_game() -> void:
 	is_animating = false
 	hinted_pit = -1
 	_custom_status = ""
-	_hand_count = 0
 	board_fx.clear_all()
 	pause_modal.visible = false
 	rules_modal.visible = false
@@ -219,15 +212,6 @@ func _sync_board_visuals(board: Array[int], scores: Array[int], active_pit: int)
 	left_tray_lbl.text = str(top_score)
 	board_fx.set_store_counts(bot_score, top_score)
 
-	hand_badge_panel.visible = true
-	hand_badge_lbl.text = I18n.tr_key("in_hand") % _hand_count
-	if _hand_count > 0:
-		hand_badge_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style(Color(0.28, 0.82, 0.50, 0.95), 16))
-		hand_badge_lbl.add_theme_color_override("font_color", Color(0.45, 0.96, 0.65, 1.0))
-	else:
-		hand_badge_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style(UITheme.COL_BRASS_DARK, 16))
-		hand_badge_lbl.add_theme_color_override("font_color", Color(0.85, 0.78, 0.65, 0.85))
-
 	var bot_active := (engine.current_player == view_p) and not engine.game_over
 	var top_active := (engine.current_player == opp_p) and not engine.game_over
 	var p1_glow := UITheme.COL_BRASS_BRIGHT if bot_active else UITheme.COL_BRASS_DARK
@@ -238,7 +222,6 @@ func _sync_board_visuals(board: Array[int], scores: Array[int], active_pit: int)
 	p2_frame.add_theme_stylebox_override("panel", _make_avatar_frame(p2_glow))
 
 	var is_wifi := (GameState.game_mode == GameState.GameMode.WIFI_2P)
-	btn_undo.disabled = is_wifi or is_animating or not engine.can_undo()
 	btn_hint.disabled = is_wifi or is_animating or engine.game_over or (engine.current_player == 2 and GameState.game_mode == GameState.GameMode.VS_AI)
 
 
@@ -258,7 +241,6 @@ func _refresh_texts(_lang: String = "") -> void:
 	btn_lang.text = I18n.tr_key("lang_btn")
 	btn_sound.text = ""
 	btn_sound.icon = load("res://assets/textures/icon_sound_on.png" if (AudioMgr.music_enabled or AudioMgr.sfx_enabled) else "res://assets/textures/icon_sound_off.png")
-	btn_undo.text = "↩"
 	btn_hint.text = "💡"
 
 	pause_title.text = I18n.tr_key("paused")
@@ -271,7 +253,6 @@ func _refresh_texts(_lang: String = "") -> void:
 	btn_rules_close.text = I18n.tr_key("close")
 
 	btn_gameover_menu.text = I18n.tr_key("main_menu")
-	hand_badge_lbl.text = I18n.tr_key("in_hand") % _hand_count
 
 	_update_status_text()
 
@@ -352,7 +333,6 @@ func _play_move(pit_idx: int) -> void:
 		b.assign(ev["pits"])
 		var s: Array[int] = []
 		s.assign(ev["scores"])
-		_hand_count = int(ev.get("hand_left", 0))
 
 		match ev_type:
 			"pickup":
@@ -401,13 +381,11 @@ func _play_move(pit_idx: int) -> void:
 				_sync_board_visuals(b, s, c_idx)
 				await get_tree().create_timer(0.72 / spd).timeout
 			"round_end":
-				_hand_count = 0
 				_sync_board_visuals(b, s, -1)
 				AudioMgr.play_sfx("win")
 				_show_game_over()
 
 	is_animating = false
-	_hand_count = 0
 	_custom_status = ""
 	_layout_pits_for_perspective(_get_view_player())
 	_sync_board_visuals(engine.pits, engine.scores, -1)
@@ -486,21 +464,6 @@ func _on_toggle_speed() -> void:
 	GameState.speed_multiplier = 2.0 if GameState.speed_multiplier < 1.5 else 1.0
 	GameState.save_settings()
 	_refresh_texts()
-
-
-func _on_undo() -> void:
-	if is_animating:
-		return
-	AudioMgr.play_sfx("click")
-	if engine.pop_undo_snapshot():
-		if GameState.game_mode == GameState.GameMode.VS_AI and engine.current_player == 2 and engine.can_undo():
-			engine.pop_undo_snapshot()
-		hinted_pit = -1
-		_hand_count = 0
-		_custom_status = ""
-		gameover_modal.visible = false
-		_sync_board_visuals(engine.pits, engine.scores, -1)
-		_update_status_text()
 
 
 func _on_hint() -> void:

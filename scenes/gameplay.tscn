@@ -100,15 +100,6 @@ theme_override_colors/font_color = Color(0.96, 0.80, 0.40, 1)
 theme_override_font_sizes/font_size = 15
 text = "Round 1"
 
-[node name="HandBadge" type="PanelContainer" parent="SafeMargin/RootVBox/TopHUD/CenterPills"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="SafeMargin/RootVBox/TopHUD/CenterPills/HandBadge"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.96, 0.65, 1)
-theme_override_font_sizes/font_size = 15
-text = "In Hand: 0"
-
 [node name="SpacerR" type="Control" parent="SafeMargin/RootVBox/TopHUD"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -271,11 +262,6 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 10
-
-[node name="BtnUndo" type="Button" parent="SafeMargin/RootVBox/BottomHUD/BottomButtons"]
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-text = "↩"
 
 [node name="BtnHint" type="Button" parent="SafeMargin/RootVBox/BottomHUD/BottomButtons"]
 custom_minimum_size = Vector2(56, 56)
