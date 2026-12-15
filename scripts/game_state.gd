@@ -10,7 +10,7 @@ var seed_style: String = "cowrie" # "cowrie" or "tamarind"
 var match_format: String = "multi" # "multi" (Kattai) or "single"
 var seeds_per_pit: int = 5 # 5 or 6
 var speed_multiplier: float = 1.0 # 1.0 or 2.0
-var relay_url: String = "wss://pallanguzhi-relay.run.app"
+var relay_url: String = "wss://pallanguzhi-relay-913217804399.us-central1.run.app"
 
 # Persistent stats
 var stats := {
