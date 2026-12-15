@@ -124,10 +124,10 @@ func _draw() -> void:
 		var s_sz := font.get_string_size(s_txt, HORIZONTAL_ALIGNMENT_CENTER, -1, 16)
 		draw_string(font, b_pos + Vector2(-s_sz.x * 0.5, s_sz.y * 0.32), s_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.98, 0.93, 0.82, 1.0))
 
-	# 2. Subtle inlaid brass counter-clockwise sowing arrows on the board
+	# 2. Subtle inlaid brass clockwise sowing arrows on the board
 	var arrow_col := Color(0.98, 0.85, 0.42, 0.34)
-	var top_txt := "←   Counter-Clockwise Sowing   ←"
-	var bot_txt := "→   Counter-Clockwise Sowing   →"
+	var top_txt := "→   Clockwise Sowing   →"
+	var bot_txt := "←   Clockwise Sowing   ←"
 	var fs := 12
 	var t_size := font.get_string_size(top_txt, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
 	draw_string(font, Vector2(size.x * 0.5 - t_size.x * 0.5, 148.0), top_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, arrow_col)

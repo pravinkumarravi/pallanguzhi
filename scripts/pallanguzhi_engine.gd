@@ -46,10 +46,10 @@ func owner_of_pit(pit_idx: int) -> int:
 
 
 func next_active_pit(idx: int, closed: Array[bool] = closed_pits) -> int:
-	var nxt := (idx + 1) % NUM_PITS
+	var nxt := (idx - 1 + NUM_PITS) % NUM_PITS
 	var guard := 0
 	while closed[nxt] and guard < NUM_PITS:
-		nxt = (nxt + 1) % NUM_PITS
+		nxt = (nxt - 1 + NUM_PITS) % NUM_PITS
 		guard += 1
 	return nxt
 

@@ -86,7 +86,7 @@ const STRINGS := {
 		"tamarind": "Tamarind Seeds",
 		"close": "CLOSE",
 		"rules_title": "HOW TO PLAY PALLANGUZHI",
-		"rules_body": "• 14 pits (7 per player), starting with 5 or 6 seeds per pit.\n\n• On your turn, tap any non-empty pit on your side to scoop all its seeds and sow them counter-clockwise, one per pit.\n\n• Relay (தொடர் நகர்வு): After dropping your last seed, if the NEXT pit has seeds, pick up all seeds from that next pit and keep sowing!\n\n• Capture (காய் எடுத்தல்): If the NEXT pit is empty, you capture all seeds from the pit AFTER that! (If two pits in a row are empty, your turn ends.)\n\n• Game ends when a player has no playable seeds left. In Multi-Round (Kattai), players refill their pits from captured seeds for the next round!",
+		"rules_body": "• 14 pits (7 per player), starting with 5 or 6 seeds per pit.\n\n• On your turn, tap any non-empty pit on your side to scoop all its seeds and sow them clockwise, one per pit.\n\n• Relay (தொடர் நகர்வு): After dropping your last seed, if the NEXT pit has seeds, pick up all seeds from that next pit and keep sowing!\n\n• Capture (காய் எடுத்தல்): If the NEXT pit is empty, you capture all seeds from the pit AFTER that! (If two pits in a row are empty, your turn ends.)\n\n• Game ends when a player has no playable seeds left. In Multi-Round (Kattai), players refill their pits from captured seeds for the next round!",
 	},
 	"ta": {
 		"title": "பல்லாங்குழி",
@@ -169,7 +169,7 @@ const STRINGS := {
 		"tamarind": "புளியங்கொட்டை",
 		"close": "மூடு",
 		"rules_title": "பல்லாங்குழி விளையாடும் முறை",
-		"rules_body": "• 14 குழிகள் (இருபுறமும் தலா 7 குழிகள்), ஆரம்பத்தில் குழிக்கு 5 அல்லது 6 காய்கள்.\n\n• உங்கள் பக்கத்திலுள்ள ஒரு குழியிலிருந்து எல்லாக் காய்களையும் எடுத்து, கடிகாரச் சுற்றுக்கு எதிர்த்திசையில் (counter-clockwise) ஒவ்வொரு குழியிலும் 1 காய் போடவும்.\n\n• தொடர் நகர்வு: கையில் உள்ள கடைசி காயைப் போட்ட அடுத்த குழியில் காய்கள் இருந்தால், அவற்றையும் எடுத்துத் தொடர்ந்து போட வேண்டும்.\n\n• காய் எடுத்தல் / வெட்டுதல்: கடைசி காயைப் போட்ட அடுத்த குழி காலியாக இருந்து, அதற்கு அடுத்த குழியில் காய்கள் இருந்தால், அந்தக் காய்களை நீங்கள் எடுத்துக் கொள்ளலாம்.\n\n• யாருடைய பக்கத்திலும் ஆட முடியாத நிலை வரும்போது ஆட்டம் முடியும். அடுத்த சுற்றில் அவரவர் சேர்த்த காய்களைக் கொண்டு குழிகளில் நிரப்பி மீண்டும் விளையாடுவார்கள்!",
+		"rules_body": "• 14 குழிகள் (இருபுறமும் தலா 7 குழிகள்), ஆரம்பத்தில் குழிக்கு 5 அல்லது 6 காய்கள்.\n\n• உங்கள் பக்கத்திலுள்ள ஒரு குழியிலிருந்து எல்லாக் காய்களையும் எடுத்து, கடிகாரச் சுற்றில் (clockwise) ஒவ்வொரு குழியிலும் 1 காய் போடவும்.\n\n• தொடர் நகர்வு: கையில் உள்ள கடைசி காயைப் போட்ட அடுத்த குழியில் காய்கள் இருந்தால், அவற்றையும் எடுத்துத் தொடர்ந்து போட வேண்டும்.\n\n• காய் எடுத்தல் / வெட்டுதல்: கடைசி காயைப் போட்ட அடுத்த குழி காலியாக இருந்து, அதற்கு அடுத்த குழியில் காய்கள் இருந்தால், அந்தக் காய்களை நீங்கள் எடுத்துக் கொள்ளலாம்.\n\n• யாருடைய பக்கத்திலும் ஆட முடியாத நிலை வரும்போது ஆட்டம் முடியும். அடுத்த சுற்றில் அவரவர் சேர்த்த காய்களைக் கொண்டு குழிகளில் நிரப்பி மீண்டும் விளையாடுவார்கள்!",
 	}
 }
 

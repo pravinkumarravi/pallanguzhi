@@ -15,13 +15,13 @@ func _init() -> void:
 	assert(e.pop_undo_snapshot(), "Undo must succeed")
 	assert(e.current_player == 1 and _sum(e.pits) == 70 and e.scores[0] == 0, "Undo must restore initial board")
 
-	# 2. Test explicit empty-next-pit capture:
-	# Pit 0 has 1 seed -> drops in 1, next pit 2 is 0, pit 3 has 6 -> captures 6!
-	e.pits = [1, 0, 0, 6, 0, 0, 0, 5, 5, 5, 5, 5, 5, 5]
+	# 2. Test explicit clockwise empty-next-pit capture:
+	# Pit 3 has 1 seed -> drops in 2, next pit 1 is 0, pit 0 has 6 -> captures 6!
+	e.pits = [6, 0, 0, 1, 0, 0, 0, 5, 5, 5, 5, 5, 5, 5]
 	e.scores = [0, 0]
 	e.current_player = 1
-	e.execute_move_with_events(0)
-	assert(e.scores[0] == 6 and e.pits[3] == 0 and e.pits[1] == 1, "Must capture pit 3 when pit 2 is empty")
+	e.execute_move_with_events(3)
+	assert(e.scores[0] == 6 and e.pits[0] == 0 and e.pits[2] == 1, "Must capture pit 0 when pit 1 is empty (clockwise)")
 
 	# 3. Test 6-seed multi-round Kattai
 	var k_engine := PallanguzhiEngine.new(false, 6, "multi")
