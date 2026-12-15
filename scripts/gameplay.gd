@@ -135,8 +135,6 @@ func _build_pits() -> void:
 func _get_view_player() -> int:
 	if GameState.game_mode == GameState.GameMode.WIFI_2P:
 		return NetMgr.local_player_id
-	elif GameState.game_mode == GameState.GameMode.PASS_AND_PLAY and engine != null:
-		return engine.current_player
 	return 1
 
 
