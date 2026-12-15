@@ -1,8 +1,11 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/textures/menu_bg.jpg" id="2"]
 [ext_resource type="Texture2D" path="res://assets/textures/logo_pallanguzhi.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/avatar_p1.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/vs_emblem.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/avatar_unknown.png" id="6"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -330,7 +333,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.76)
+color = Color(0, 0, 0, 0.78)
 
 [node name="Center" type="CenterContainer" parent="TwoPlayerModal"]
 layout_mode = 1
@@ -341,114 +344,104 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="TwoPlayerModal/Center"]
-custom_minimum_size = Vector2(580, 440)
+custom_minimum_size = Vector2(640, 420)
 layout_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
+alignment = 1
 
 [node name="Title" type="Label" parent="TwoPlayerModal/Center/Panel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.80, 0.40, 1)
-theme_override_font_sizes/font_size = 24
-text = "2 PLAYERS (WI-FI / HOTSPOT)"
+theme_override_font_sizes/font_size = 26
+text = "ONLINE 1V1 MATCHMAKING"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="TwoPlayerModal/Center/Panel/VBox"]
+[node name="Subtitle" type="Label" parent="TwoPlayerModal/Center/Panel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.90, 0.84, 0.72, 0.9)
-theme_override_font_sizes/font_size = 14
-text = "Connect both phones to the same Wi-Fi or Mobile Hotspot."
+theme_override_colors/font_color = Color(0.90, 0.82, 0.68, 0.95)
+theme_override_font_sizes/font_size = 16
+text = "எதிராளியைத் தேடுகிறது..."
 horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="BtnPassPlay" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
-custom_minimum_size = Vector2(0, 46)
+[node name="MatchRow" type="HBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox"]
 layout_mode = 2
-text = "PASS & PLAY (SAME DEVICE)"
+theme_override_constants/separation = 28
+alignment = 1
 
-[node name="BtnOnline" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
-custom_minimum_size = Vector2(0, 46)
+[node name="LeftBox" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox/MatchRow"]
 layout_mode = 2
-text = "ONLINE 1V1 (INTERNET / 4G / WI-FI)"
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="BtnHostWifi" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
-custom_minimum_size = Vector2(0, 44)
+[node name="AvatarFrame" type="PanelContainer" parent="TwoPlayerModal/Center/Panel/VBox/MatchRow/LeftBox"]
+custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
-text = "HOST WI-FI GAME"
 
-[node name="BtnJoinWifi" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
-custom_minimum_size = Vector2(0, 44)
+[node name="Avatar" type="TextureRect" parent="TwoPlayerModal/Center/Panel/VBox/MatchRow/LeftBox/AvatarFrame"]
 layout_mode = 2
-text = "JOIN WI-FI GAME"
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="YouLabel" type="Label" parent="TwoPlayerModal/Center/Panel/VBox/MatchRow/LeftBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 18
+text = "You"
+horizontal_alignment = 1
+
+[node name="VsRect" type="TextureRect" parent="TwoPlayerModal/Center/Panel/VBox/MatchRow"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightBox" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox/MatchRow"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="AvatarFrame" type="PanelContainer" parent="TwoPlayerModal/Center/Panel/VBox/MatchRow/RightBox"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Avatar" type="TextureRect" parent="TwoPlayerModal/Center/Panel/VBox/MatchRow/RightBox/AvatarFrame"]
+layout_mode = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SearchingLabel" type="Label" parent="TwoPlayerModal/Center/Panel/VBox/MatchRow/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.80, 0.40, 1)
+theme_override_font_sizes/font_size = 18
+text = "Searching..."
+horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="TwoPlayerModal/Center/Panel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.96, 0.65, 1)
-theme_override_font_sizes/font_size = 15
-text = ""
+theme_override_colors/font_color = Color(0.92, 0.86, 0.74, 0.95)
+theme_override_font_sizes/font_size = 16
+text = "Waiting for an opponent to join..."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="OnlineBox" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox"]
-visible = false
+[node name="BtnRow" type="HBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 16
+alignment = 1
 
-[node name="RelayInput" type="LineEdit" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox"]
+[node name="BtnCancel" type="Button" parent="TwoPlayerModal/Center/Panel/VBox/BtnRow"]
+custom_minimum_size = Vector2(180, 48)
 layout_mode = 2
-placeholder_text = "wss://your-cloud-run-url.run.app"
-
-[node name="OnlineRow" type="HBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="BtnCreateRoom" type="Button" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox/OnlineRow"]
-custom_minimum_size = Vector2(160, 42)
-layout_mode = 2
-text = "CREATE ROOM"
-
-[node name="CodeInput" type="LineEdit" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox/OnlineRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-placeholder_text = "CODE (e.g. A7K9P2)"
-
-[node name="BtnJoinRoom" type="Button" parent="TwoPlayerModal/Center/Panel/VBox/OnlineBox/OnlineRow"]
-custom_minimum_size = Vector2(140, 42)
-layout_mode = 2
-text = "JOIN ROOM"
-
-[node name="JoinBox" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox"]
-visible = false
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="HostsScroll" type="ScrollContainer" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-
-[node name="HostsList" type="VBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox/HostsScroll"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="IpRow" type="HBoxContainer" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="IpInput" type="LineEdit" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox/IpRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-placeholder_text = "192.168.1.x"
-
-[node name="BtnJoinIp" type="Button" parent="TwoPlayerModal/Center/Panel/VBox/JoinBox/IpRow"]
-custom_minimum_size = Vector2(120, 40)
-layout_mode = 2
-text = "JOIN IP"
-
-[node name="BtnCancel" type="Button" parent="TwoPlayerModal/Center/Panel/VBox"]
-custom_minimum_size = Vector2(180, 44)
-layout_mode = 2
-size_flags_horizontal = 4
 text = "CANCEL"
+
+[node name="BtnPassPlay" type="Button" parent="TwoPlayerModal/Center/Panel/VBox/BtnRow"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "PASS & PLAY (SAME DEVICE)"

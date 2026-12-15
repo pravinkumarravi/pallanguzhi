@@ -74,7 +74,14 @@ func _poll_websocket(delta: float) -> void:
 	if st == WebSocketPeer.STATE_OPEN:
 		if not _ws_was_open:
 			_ws_was_open = true
-			if _ws_pending_action == "create":
+			if _ws_pending_action == "quick_match":
+				_ws_send_json({
+					"type": "quick_match",
+					"seeds": GameState.seeds_per_pit,
+					"format": GameState.match_format,
+					"pasu": GameState.pasu_rule_enabled,
+				})
+			elif _ws_pending_action == "create":
 				_ws_send_json({
 					"type": "create",
 					"seeds": GameState.seeds_per_pit,
@@ -110,6 +117,8 @@ func _poll_websocket(delta: float) -> void:
 func _handle_ws_message(msg: Dictionary) -> void:
 	var mtype := str(msg.get("type", ""))
 	match mtype:
+		"waiting":
+			connection_status_changed.emit("waiting_matchmaking", "")
 		"created":
 			var code := str(msg.get("code", ""))
 			online_room_created.emit(code)
@@ -151,6 +160,25 @@ func _normalize_ws_url(url: String) -> String:
 	elif not u.begins_with("wss://") and not u.begins_with("ws://"):
 		u = "wss://" + u
 	return u
+
+
+func quick_match_online(url: String) -> bool:
+	stop_network()
+	var ws_url := _normalize_ws_url(url)
+	_ws = WebSocketPeer.new()
+	if _ws.connect_to_url(ws_url) != OK:
+		_ws = null
+		connection_status_changed.emit("conn_failed", "")
+		return false
+	is_networked = true
+	is_online = true
+	is_host = false
+	local_player_id = 1
+	_ws_was_open = false
+	_ws_ping_timer = 0.0
+	_ws_pending_action = "quick_match"
+	connection_status_changed.emit("waiting_matchmaking", "")
+	return true
 
 
 func host_online(url: String) -> bool:

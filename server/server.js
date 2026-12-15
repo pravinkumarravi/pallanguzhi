@@ -3,6 +3,7 @@ const { WebSocketServer } = require("ws");
 
 const PORT = parseInt(process.env.PORT || "8080", 10);
 const rooms = new Map(); // code -> { host, guest, settings, createdAt }
+let waitingPlayer = null; // Single-slot FIFO quick-match queue
 
 function makeCode() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -22,7 +23,14 @@ function sendJson(ws, obj) {
 const server = http.createServer((req, res) => {
   if (req.url === "/health" || req.url === "/") {
     res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ ok: true, service: "pallanguzhi-relay", rooms: rooms.size }));
+    res.end(
+      JSON.stringify({
+        ok: true,
+        service: "pallanguzhi-relay",
+        rooms: rooms.size,
+        waiting: waitingPlayer !== null && waitingPlayer.readyState === 1,
+      })
+    );
     return;
   }
   res.writeHead(404);
@@ -34,6 +42,7 @@ const wss = new WebSocketServer({ server });
 wss.on("connection", (ws) => {
   ws.roomCode = null;
   ws.role = 0;
+  ws.settings = null;
 
   ws.on("message", (raw) => {
     let msg;
@@ -45,6 +54,36 @@ wss.on("connection", (ws) => {
 
     if (msg.type === "ping") {
       sendJson(ws, { type: "pong" });
+      return;
+    }
+
+    // Automatic Quick-Match: pair immediately if someone is waiting, else wait
+    if (msg.type === "quick_match") {
+      const settings = {
+        seeds: msg.seeds === 6 ? 6 : 5,
+        format: msg.format === "single" ? "single" : "multi",
+        pasu: Boolean(msg.pasu),
+      };
+      ws.settings = settings;
+
+      if (waitingPlayer && waitingPlayer !== ws && waitingPlayer.readyState === 1) {
+        const host = waitingPlayer;
+        waitingPlayer = null;
+
+        const code = makeCode();
+        const matchSettings = host.settings || settings;
+        rooms.set(code, { host, guest: ws, settings: matchSettings, createdAt: Date.now() });
+        host.roomCode = code;
+        host.role = 1;
+        ws.roomCode = code;
+        ws.role = 2;
+
+        sendJson(host, { type: "start", role: 1, ...matchSettings });
+        sendJson(ws, { type: "start", role: 2, ...matchSettings });
+      } else {
+        waitingPlayer = ws;
+        sendJson(ws, { type: "waiting" });
+      }
       return;
     }
 
@@ -98,6 +137,9 @@ wss.on("connection", (ws) => {
   });
 
   ws.on("close", () => {
+    if (waitingPlayer === ws) {
+      waitingPlayer = null;
+    }
     if (!ws.roomCode) return;
     const room = rooms.get(ws.roomCode);
     if (!room) return;
@@ -110,7 +152,6 @@ wss.on("connection", (ws) => {
   });
 });
 
-// Clean up stale empty rooms older than 1 hour
 setInterval(() => {
   const cutoff = Date.now() - 3600 * 1000;
   for (const [code, room] of rooms.entries()) {
