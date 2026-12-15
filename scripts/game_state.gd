@@ -5,7 +5,7 @@ enum Difficulty { EASY, MEDIUM, HARD }
 
 var game_mode: GameMode = GameMode.VS_AI
 var difficulty: Difficulty = Difficulty.MEDIUM
-var pasu_rule_enabled: bool = true
+var pasu_rule_enabled: bool = false
 var seed_style: String = "cowrie" # "cowrie" or "tamarind"
 var match_format: String = "multi" # "multi" (Kattai) or "single"
 var seeds_per_pit: int = 5 # 5 or 6
@@ -49,7 +49,7 @@ func load_settings() -> void:
 	if cfg.load(SAVE_PATH) != OK:
 		return
 	difficulty = int(cfg.get_value("settings", "difficulty", Difficulty.MEDIUM)) as Difficulty
-	pasu_rule_enabled = bool(cfg.get_value("settings", "pasu_rule", true))
+	pasu_rule_enabled = bool(cfg.get_value("settings", "pasu_rule", false))
 	seed_style = str(cfg.get_value("settings", "seed_style", "cowrie"))
 	if seed_style != "cowrie" and seed_style != "tamarind":
 		seed_style = "cowrie"

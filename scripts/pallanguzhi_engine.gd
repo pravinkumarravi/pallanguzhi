@@ -149,26 +149,30 @@ func execute_move_with_events(pit_idx: int) -> Array[Dictionary]:
 			})
 
 		if hand == 0:
-			if pits[idx] > 1:
-				hand = pits[idx]
-				pits[idx] = 0
+			var next_idx := next_active_pit(idx)
+			if pits[next_idx] > 0:
+				# Relay (தொடர் நகர்வு): pick up all seeds from the NEXT pit and continue sowing
+				hand = pits[next_idx]
+				pits[next_idx] = 0
+				idx = next_idx
 				events.append({
 					"type": "pickup",
-					"pit": idx,
+					"pit": next_idx,
 					"count": hand,
 					"hand_left": hand,
 					"pits": pits.duplicate(),
 					"scores": scores.duplicate(),
 				})
 			else:
-				var next_idx := next_active_pit(idx)
-				if next_idx != idx and pits[next_idx] > 0:
-					var cap := pits[next_idx]
-					pits[next_idx] = 0
+				# Next pit is empty -> Capture (காய் எடுத்தல்) all seeds from the pit AFTER that!
+				var cap_idx := next_active_pit(next_idx)
+				if cap_idx != next_idx and pits[cap_idx] > 0:
+					var cap := pits[cap_idx]
+					pits[cap_idx] = 0
 					scores[player - 1] += cap
 					events.append({
 						"type": "capture",
-						"pit": next_idx,
+						"pit": cap_idx,
 						"player": player,
 						"amount": cap,
 						"hand_left": 0,
@@ -276,14 +280,16 @@ func _simulate_fast(board_in: Array[int], scores_in: Array[int], player: int, pi
 			s[o - 1] += 4
 
 		if hand == 0:
-			if b[idx] > 1:
-				hand = b[idx]
-				b[idx] = 0
+			var next_idx := next_active_pit(idx)
+			if b[next_idx] > 0:
+				hand = b[next_idx]
+				b[next_idx] = 0
+				idx = next_idx
 			else:
-				var next_idx := next_active_pit(idx)
-				if next_idx != idx and b[next_idx] > 0:
-					s[player - 1] += b[next_idx]
-					b[next_idx] = 0
+				var cap_idx := next_active_pit(next_idx)
+				if cap_idx != next_idx and b[cap_idx] > 0:
+					s[player - 1] += b[cap_idx]
+					b[cap_idx] = 0
 
 	return {"pits": b, "scores": s}
 
