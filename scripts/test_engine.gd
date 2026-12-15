@@ -35,6 +35,9 @@ func _init() -> void:
 		assert(_sum(k_engine.pits) + k_engine.scores[0] + k_engine.scores[1] == 84, "84-seed conservation failed")
 
 	assert(k_engine.game_over, "Round 1 must finish")
+	if not k_engine.match_over:
+		if k_engine.setup_next_kattai_round():
+			assert(k_engine.round_num == 2 and k_engine.current_player == 2, "Even round 2 must start with Player 2")
 	print("ALL CLASSIC TAMIL PALLANGUZHI TESTS PASSED! R1_Turns=%d, Final=%d:%d" % [turns, k_engine.scores[0], k_engine.scores[1]])
 	quit(0)
 

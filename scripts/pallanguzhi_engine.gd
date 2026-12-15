@@ -254,7 +254,7 @@ func setup_next_kattai_round() -> bool:
 		winner = 2 if p1_open == 0 else 1
 		return false
 
-	current_player = 1
+	current_player = 1 if (round_num % 2 == 1) else 2
 	return true
 
 

@@ -262,11 +262,22 @@ func _on_remote_move(pit_idx: int) -> void:
 
 
 func _on_remote_next_round() -> void:
+	_begin_next_round()
+
+
+func _begin_next_round() -> void:
 	gameover_modal.visible = false
 	if engine.setup_next_kattai_round():
 		_layout_pits_for_perspective(_get_view_player())
 		_sync_board_visuals(engine.pits, engine.scores, -1)
 		_refresh_texts()
+		if GameState.game_mode == GameState.GameMode.VS_AI and engine.current_player == 2 and not engine.game_over:
+			await get_tree().create_timer(0.75 / GameState.speed_multiplier).timeout
+			if not is_inside_tree() or engine.game_over:
+				return
+			var ai_pit := engine.get_best_move(2, int(GameState.difficulty))
+			if ai_pit >= 0:
+				_play_move(ai_pit)
 	else:
 		_show_game_over()
 
@@ -406,13 +417,7 @@ func _on_overlay_action() -> void:
 	if engine.match_over:
 		_start_new_game()
 	else:
-		gameover_modal.visible = false
-		if engine.setup_next_kattai_round():
-			_layout_pits_for_perspective(_get_view_player())
-			_sync_board_visuals(engine.pits, engine.scores, -1)
-			_refresh_texts()
-		else:
-			_show_game_over()
+		_begin_next_round()
 
 
 func _on_hint() -> void:
