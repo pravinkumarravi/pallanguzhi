@@ -97,7 +97,7 @@ func _poll_websocket(delta: float) -> void:
 			_ws_ping_timer = 0.0
 			_ws_send_json({"type": "ping"})
 
-		while _ws.get_available_packet_count() > 0:
+		while _ws != null and _ws.get_available_packet_count() > 0:
 			var raw := _ws.get_packet().get_string_from_utf8()
 			var parsed: Variant = JSON.parse_string(raw)
 			if parsed is Dictionary:
