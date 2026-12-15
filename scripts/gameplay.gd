@@ -358,16 +358,16 @@ func _play_move(pit_idx: int) -> void:
 			"pickup":
 				AudioMgr.play_sfx("pickup")
 				_sync_board_visuals(b, s, int(ev["pit"]))
-				await get_tree().create_timer(0.36 / spd).timeout
+				await get_tree().create_timer(0.48 / spd).timeout
 			"drop":
 				var from_p: int = int(ev.get("from_pit", -1))
 				var to_p: int = int(ev["pit"])
 				if from_p >= 0:
-					board_fx.spawn_flying_seed(pit_centers[from_p], pit_centers[to_p], 0.24 / spd)
-					await get_tree().create_timer(0.23 / spd).timeout
+					board_fx.spawn_flying_seed(pit_centers[from_p], pit_centers[to_p], 0.32 / spd)
+					await get_tree().create_timer(0.31 / spd).timeout
 				AudioMgr.play_sfx("drop")
 				_sync_board_visuals(b, s, to_p)
-				await get_tree().create_timer(0.08 / spd).timeout
+				await get_tree().create_timer(0.11 / spd).timeout
 			"pasu":
 				AudioMgr.play_sfx("capture")
 				var p_idx: int = int(ev["pit"])
@@ -381,9 +381,9 @@ func _play_move(pit_idx: int) -> void:
 				board_fx.spawn_capture_burst(p_pos, Color(0.99, 0.88, 0.28))
 				board_fx.spawn_floating_text(p_pos, "+4 PASU!", Color(0.99, 0.88, 0.28))
 				for k in range(4):
-					board_fx.spawn_flying_seed(p_pos, store_pos, 0.36 / spd)
+					board_fx.spawn_flying_seed(p_pos, store_pos, 0.46 / spd)
 				_sync_board_visuals(b, s, p_idx)
-				await get_tree().create_timer(0.52 / spd).timeout
+				await get_tree().create_timer(0.68 / spd).timeout
 			"capture":
 				AudioMgr.play_sfx("capture")
 				var c_idx: int = int(ev["pit"])
@@ -397,9 +397,9 @@ func _play_move(pit_idx: int) -> void:
 				board_fx.spawn_capture_burst(c_pos, Color(0.20, 0.83, 0.60))
 				board_fx.spawn_floating_text(c_pos, "+%d CAPTURE!" % cap_amt, Color(0.43, 0.91, 0.72))
 				for k in range(mini(cap_amt, 8)):
-					board_fx.spawn_flying_seed(c_pos, st_pos, 0.38 / spd)
+					board_fx.spawn_flying_seed(c_pos, st_pos, 0.48 / spd)
 				_sync_board_visuals(b, s, c_idx)
-				await get_tree().create_timer(0.58 / spd).timeout
+				await get_tree().create_timer(0.72 / spd).timeout
 			"round_end":
 				_hand_count = 0
 				_sync_board_visuals(b, s, -1)
@@ -414,7 +414,7 @@ func _play_move(pit_idx: int) -> void:
 	_refresh_texts()
 
 	if not engine.game_over and GameState.game_mode == GameState.GameMode.VS_AI and engine.current_player == 2:
-		await get_tree().create_timer(0.75 / spd).timeout
+		await get_tree().create_timer(0.90 / spd).timeout
 		if not is_inside_tree() or engine.game_over:
 			return
 		var ai_pit := engine.get_best_move(2, int(GameState.difficulty))
