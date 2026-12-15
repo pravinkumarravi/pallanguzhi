@@ -9,7 +9,6 @@ extends Control
 @onready var p2_score_lbl: Label = $SafeMargin/RootVBox/TopHUD/P2Row/P2Card/VBox/Score
 @onready var round_badge_panel: PanelContainer = $SafeMargin/RootVBox/TopHUD/CenterPills/RoundBadge
 @onready var round_badge_lbl: Label = $SafeMargin/RootVBox/TopHUD/CenterPills/RoundBadge/Label
-@onready var btn_speed: Button = $SafeMargin/RootVBox/TopHUD/TopButtons/BtnSpeed
 @onready var btn_sound: Button = $SafeMargin/RootVBox/TopHUD/TopButtons/BtnSound
 @onready var btn_lang: Button = $SafeMargin/RootVBox/TopHUD/TopButtons/BtnLang
 @onready var btn_rules: Button = $SafeMargin/RootVBox/TopHUD/TopButtons/BtnRules
@@ -27,8 +26,6 @@ extends Control
 @onready var p1_card: PanelContainer = $SafeMargin/RootVBox/BottomHUD/P1Row/P1Card
 @onready var p1_name_lbl: Label = $SafeMargin/RootVBox/BottomHUD/P1Row/P1Card/VBox/Name
 @onready var p1_score_lbl: Label = $SafeMargin/RootVBox/BottomHUD/P1Row/P1Card/VBox/Score
-@onready var status_banner: PanelContainer = $SafeMargin/RootVBox/BottomHUD/StatusBanner
-@onready var status_lbl: Label = $SafeMargin/RootVBox/BottomHUD/StatusBanner/StatusLabel
 @onready var btn_hint: Button = $SafeMargin/RootVBox/BottomHUD/BottomButtons/BtnHint
 
 # Modals
@@ -63,13 +60,11 @@ var pit_widgets: Array[PitWidget] = [] # indexed 0..13
 var pit_centers: Array[Vector2] = []
 var is_animating: bool = false
 var hinted_pit: int = -1
-var _custom_status: String = ""
 
 
 func _ready() -> void:
 	UITheme.apply_safe_area(safe_margin, 14)
 
-	status_banner.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style(UITheme.COL_BRASS, 12))
 	round_badge_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style(UITheme.COL_BRASS_DARK, 16))
 	pause_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style())
 	rules_panel.add_theme_stylebox_override("panel", UITheme.make_wood_panel_style())
@@ -79,7 +74,6 @@ func _ready() -> void:
 		UITheme.style_circle_button(b, 20)
 	btn_sound.expand_icon = true
 	btn_sound.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UITheme.style_pill_button(btn_speed, 16)
 	UITheme.style_pill_button(btn_lang, 16)
 	UITheme.style_button(btn_resume, true, 20)
 	UITheme.style_button(btn_restart, false, 19)
@@ -88,7 +82,6 @@ func _ready() -> void:
 	UITheme.style_button(btn_play_again, true, 22)
 	UITheme.style_button(btn_gameover_menu, false, 19)
 
-	btn_speed.pressed.connect(_on_toggle_speed)
 	btn_sound.pressed.connect(_on_toggle_sound)
 	btn_lang.pressed.connect(_on_toggle_lang)
 	btn_rules.pressed.connect(_on_open_rules)
@@ -179,7 +172,6 @@ func _start_new_game() -> void:
 	engine = PallanguzhiEngine.new(GameState.pasu_rule_enabled, GameState.seeds_per_pit, GameState.match_format)
 	is_animating = false
 	hinted_pit = -1
-	_custom_status = ""
 	board_fx.clear_all()
 	pause_modal.visible = false
 	rules_modal.visible = false
@@ -237,7 +229,6 @@ func _refresh_texts(_lang: String = "") -> void:
 		p1_name_lbl.text = I18n.tr_key("player_1")
 		p2_name_lbl.text = I18n.tr_key("ai_name")
 	round_badge_lbl.text = (I18n.tr_key("round_badge") % engine.round_num) if engine.match_format == "multi" else I18n.tr_key("single_round_badge")
-	btn_speed.text = I18n.tr_key("speed_2x" if GameState.speed_multiplier > 1.5 else "speed_1x")
 	btn_lang.text = I18n.tr_key("lang_btn")
 	btn_sound.text = ""
 	btn_sound.icon = load("res://assets/textures/icon_sound_on.png" if (AudioMgr.music_enabled or AudioMgr.sfx_enabled) else "res://assets/textures/icon_sound_off.png")
@@ -253,29 +244,6 @@ func _refresh_texts(_lang: String = "") -> void:
 	btn_rules_close.text = I18n.tr_key("close")
 
 	btn_gameover_menu.text = I18n.tr_key("main_menu")
-
-	_update_status_text()
-
-
-func _update_status_text() -> void:
-	if _custom_status != "":
-		status_lbl.text = _custom_status
-		return
-	if engine.game_over:
-		status_lbl.text = I18n.tr_key("round_over") % engine.round_num
-		return
-	if is_animating:
-		status_lbl.text = I18n.tr_key("sowing")
-		return
-	if GameState.game_mode == GameState.GameMode.WIFI_2P:
-		if engine.current_player == NetMgr.local_player_id:
-			status_lbl.text = I18n.tr_key("your_turn")
-		else:
-			status_lbl.text = I18n.tr_key("opp_turn")
-	elif engine.current_player == 1:
-		status_lbl.text = I18n.tr_key("your_turn") if GameState.game_mode == GameState.GameMode.VS_AI else I18n.tr_key("p1_turn")
-	else:
-		status_lbl.text = I18n.tr_key("ai_thinking") if GameState.game_mode == GameState.GameMode.VS_AI else I18n.tr_key("p2_turn")
 
 
 func _on_pit_tapped(pit_idx: int) -> void:
@@ -310,8 +278,6 @@ func _on_remote_restart() -> void:
 
 
 func _on_opponent_disconnected() -> void:
-	_custom_status = I18n.tr_key("opp_disconnected")
-	_update_status_text()
 	_sync_board_visuals(engine.pits, engine.scores, -1)
 
 
@@ -321,8 +287,6 @@ func _play_move(pit_idx: int) -> void:
 		return
 
 	is_animating = true
-	_custom_status = ""
-	_update_status_text()
 	var spd := GameState.speed_multiplier
 
 	for ev in events:
@@ -352,9 +316,6 @@ func _play_move(pit_idx: int) -> void:
 				AudioMgr.play_sfx("capture")
 				var p_idx: int = int(ev["pit"])
 				var p_owner: int = int(ev["owner"])
-				var owner_name := p1_name_lbl.text if p_owner == 1 else p2_name_lbl.text
-				_custom_status = I18n.tr_key("pasu_bonus") % owner_name
-				_update_status_text()
 				var p_pos := pit_centers[p_idx]
 				var view_p := _get_view_player()
 				var store_pos := board_fx.p1_store_center if p_owner == view_p else board_fx.p2_store_center
@@ -369,8 +330,6 @@ func _play_move(pit_idx: int) -> void:
 				var c_idx: int = int(ev["pit"])
 				var cap_player: int = int(ev["player"])
 				var cap_amt: int = int(ev["amount"])
-				_custom_status = I18n.tr_key("captured") % cap_amt
-				_update_status_text()
 				var c_pos := pit_centers[c_idx]
 				var view_p2 := _get_view_player()
 				var st_pos := board_fx.p1_store_center if cap_player == view_p2 else board_fx.p2_store_center
@@ -386,7 +345,6 @@ func _play_move(pit_idx: int) -> void:
 				_show_game_over()
 
 	is_animating = false
-	_custom_status = ""
 	_layout_pits_for_perspective(_get_view_player())
 	_sync_board_visuals(engine.pits, engine.scores, -1)
 	_refresh_texts()
@@ -457,13 +415,6 @@ func _on_overlay_action() -> void:
 			_refresh_texts()
 		else:
 			_show_game_over()
-
-
-func _on_toggle_speed() -> void:
-	AudioMgr.play_sfx("click")
-	GameState.speed_multiplier = 2.0 if GameState.speed_multiplier < 1.5 else 1.0
-	GameState.save_settings()
-	_refresh_texts()
 
 
 func _on_hint() -> void:

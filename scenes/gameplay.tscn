@@ -109,12 +109,6 @@ layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 10
 
-[node name="BtnSpeed" type="Button" parent="SafeMargin/RootVBox/TopHUD/TopButtons"]
-custom_minimum_size = Vector2(72, 46)
-layout_mode = 2
-size_flags_vertical = 4
-text = "1x"
-
 [node name="BtnSound" type="Button" parent="SafeMargin/RootVBox/TopHUD/TopButtons"]
 custom_minimum_size = Vector2(54, 54)
 layout_mode = 2
@@ -244,19 +238,9 @@ theme_override_colors/font_color = Color(0.96, 0.80, 0.40, 1)
 theme_override_font_sizes/font_size = 20
 text = "🌰 0"
 
-[node name="StatusBanner" type="PanelContainer" parent="SafeMargin/RootVBox/BottomHUD"]
-custom_minimum_size = Vector2(460, 52)
+[node name="Spacer" type="Control" parent="SafeMargin/RootVBox/BottomHUD"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
-
-[node name="StatusLabel" type="Label" parent="SafeMargin/RootVBox/BottomHUD/StatusBanner"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.90, 0.78, 1)
-theme_override_font_sizes/font_size = 19
-text = "Your Turn — Tap a pit in your row"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="BottomButtons" type="HBoxContainer" parent="SafeMargin/RootVBox/BottomHUD"]
 layout_mode = 2
